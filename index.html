@@ -145,10 +145,10 @@
   }
 
   .sticker-dot.earned {
-    background: var(--primary);
-    border: 1.5px solid var(--primary-dark);
-    color: #fff;
-    transform: scale(1.06);
+    background: var(--surface);
+    border: 2px solid var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+    transform: scale(1.12);
   }
 
   /* Picture / Read toggle */
@@ -837,6 +837,27 @@
     .quiz-opt.wrong,
     .feedback-banner {
       animation: none;
+    }
+  }
+
+  @media (max-width: 400px) {
+    .view-btn {
+      font-size: 15px;
+    }
+    .mode-tab {
+      font-size: 13.5px;
+    }
+    .pic-emoji {
+      font-size: 54px;
+    }
+    .pic-label {
+      font-size: 17px;
+    }
+    .quiz-emoji {
+      font-size: 50px;
+    }
+    .quiz-label {
+      font-size: 16px;
     }
   }
 
