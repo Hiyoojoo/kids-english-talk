@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="영어놀이터">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>초등2 영어 회화 놀이터</title>
+<title>영어 말하기 놀이터</title>
 <style>
   :root {
     --bg: #FFFDF7;
@@ -28,6 +28,8 @@
     --mint-soft: #D1FAE5;
     --coral: #F43F5E;
     --coral-soft: #FFE4E6;
+    --grape: #8B5CF6;
+    --grape-soft: #EDE9FE;
     --shadow: 0 6px 20px rgba(30, 41, 59, 0.06);
   }
 
@@ -49,6 +51,8 @@
       --mint-soft: rgba(52, 211, 153, 0.16);
       --coral: #FB7185;
       --coral-soft: rgba(251, 113, 133, 0.16);
+      --grape: #A78BFA;
+      --grape-soft: rgba(167, 139, 250, 0.16);
       --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
   }
@@ -80,7 +84,7 @@
     border-radius: 24px;
     padding: 18px 18px 16px;
     box-shadow: var(--shadow);
-    margin-bottom: 16px;
+    margin-bottom: 12px;
   }
 
   .hero-top {
@@ -147,10 +151,55 @@
     transform: scale(1.06);
   }
 
+  /* Picture / Read toggle */
+  .view-toggle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    background: var(--surface);
+    border: 2.5px solid var(--border);
+    border-radius: 999px;
+    padding: 5px;
+    margin-bottom: 12px;
+  }
+
+  .view-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-sub);
+    font-family: 'Jua', sans-serif;
+    font-size: 16px;
+    padding: 11px 6px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.18s ease;
+    min-width: 0;
+  }
+
+  .view-btn small {
+    font-family: 'Pretendard', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    opacity: 0.75;
+  }
+
+  .view-btn.active {
+    background: var(--grape);
+    color: #fff;
+  }
+
+  .view-btn.active small {
+    opacity: 0.9;
+  }
+
   /* Theme Selector Strip */
   .theme-strip-wrap {
     min-width: 0;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
 
   .theme-strip {
@@ -211,10 +260,11 @@
     color: var(--text-sub);
     font-family: 'Jua', sans-serif;
     font-size: 15px;
-    padding: 10px 8px;
+    padding: 10px 4px;
     border-radius: 12px;
     cursor: pointer;
     transition: all 0.18s ease;
+    min-width: 0;
   }
 
   .mode-tab.active {
@@ -246,6 +296,12 @@
     font-family: 'Jua', sans-serif;
     font-size: 20px;
     margin: 0;
+  }
+
+  .stage-sub {
+    font-size: 13px;
+    color: var(--text-sub);
+    margin-top: 2px;
   }
 
   .controls-row {
@@ -283,7 +339,88 @@
     font-size: 14px;
   }
 
-  /* Dialogue Bubbles */
+  /* ===== Picture mode ===== */
+  .pic-hint {
+    margin: 0 0 12px;
+    font-family: 'Jua', sans-serif;
+    font-size: 15px;
+    color: var(--text-sub);
+    text-align: center;
+  }
+
+  .pic-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .pic-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 168px;
+    padding: 16px 10px 12px;
+    border: 3px solid var(--border);
+    border-radius: 26px;
+    background: var(--surface-soft);
+    color: var(--text);
+    cursor: pointer;
+    transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+    overflow: hidden;
+  }
+
+  .pic-card:active {
+    transform: scale(0.96);
+  }
+
+  .pic-card.playing {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    box-shadow: 0 0 0 8px rgba(245, 158, 11, 0.14);
+    transform: translateY(-2px);
+  }
+
+  .pic-card.playing .pic-speaker {
+    animation: wiggle 0.6s ease-in-out infinite;
+  }
+
+  .pic-emoji {
+    font-size: 62px;
+    line-height: 1.05;
+  }
+
+  .pic-label {
+    font-family: 'Jua', sans-serif;
+    font-size: 19px;
+    line-height: 1.2;
+    text-align: center;
+    word-break: keep-all;
+  }
+
+  .pic-speaker {
+    margin-top: 6px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 2.5px solid var(--primary);
+    color: var(--primary-dark);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .pic-card.playing .pic-speaker {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  /* ===== Read mode dialogue ===== */
   .dialogue-list {
     display: flex;
     flex-direction: column;
@@ -350,6 +487,11 @@
     justify-content: flex-end;
   }
 
+  .mini-scene {
+    font-size: 17px;
+    margin-right: 4px;
+  }
+
   .eng-text {
     font-family: 'Jua', sans-serif;
     font-size: 19px;
@@ -384,7 +526,7 @@
     border: 2px solid var(--border);
     background: var(--surface-soft);
     border-radius: 16px;
-    padding: 12px;
+    padding: 12px 8px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -393,6 +535,7 @@
     font-size: 16px;
     color: var(--text);
     cursor: pointer;
+    min-width: 0;
   }
 
   .role-btn.active {
@@ -415,11 +558,24 @@
     margin-bottom: 8px;
   }
 
+  .rp-scene {
+    font-size: 66px;
+    line-height: 1.1;
+    margin: 2px 0 6px;
+  }
+
   .rp-eng {
     font-family: 'Jua', sans-serif;
     font-size: 24px;
     line-height: 1.35;
     margin: 8px 0;
+  }
+
+  .rp-kor {
+    font-family: 'Jua', sans-serif;
+    font-size: 20px;
+    color: var(--text-sub);
+    margin: 4px 0;
   }
 
   .rp-actions {
@@ -452,14 +608,28 @@
     color: var(--sky);
   }
 
+  .big-btn.big-listen {
+    background: var(--primary);
+    color: #fff;
+    font-size: 20px;
+    padding: 16px 24px;
+    gap: 8px;
+  }
+
   /* Quiz Mode */
   .quiz-box {
     text-align: center;
   }
 
+  .quiz-hint {
+    margin: 0 0 10px;
+    color: var(--text-sub);
+    font-size: 14px;
+  }
+
   .quiz-listen-btn {
     width: 100%;
-    max-width: 300px;
+    max-width: 320px;
     margin: 6px auto 16px;
     padding: 16px;
     border-radius: 20px;
@@ -469,10 +639,64 @@
     font-family: 'Jua', sans-serif;
     font-size: 20px;
     cursor: pointer;
-    display: inline-flex;
+    display: flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
+  }
+
+  .quiz-listen-btn:active {
+    transform: scale(0.98);
+  }
+
+  .quiz-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .quiz-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 150px;
+    padding: 12px 8px;
+    border: 3px solid var(--border);
+    border-radius: 24px;
+    background: var(--surface-soft);
+    color: var(--text);
+    cursor: pointer;
+    transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+  }
+
+  .quiz-card:active {
+    transform: scale(0.97);
+  }
+
+  .quiz-card.correct {
+    border-color: var(--mint);
+    background: var(--mint-soft);
+    animation: pop 0.45s ease;
+  }
+
+  .quiz-card.wrong {
+    border-color: var(--coral);
+    background: var(--coral-soft);
+    animation: shake 0.4s ease;
+  }
+
+  .quiz-emoji {
+    font-size: 58px;
+    line-height: 1.05;
+  }
+
+  .quiz-label {
+    font-family: 'Jua', sans-serif;
+    font-size: 18px;
+    line-height: 1.2;
+    word-break: keep-all;
   }
 
   .quiz-options {
@@ -489,16 +713,27 @@
     text-align: left;
     cursor: pointer;
     color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 10px;
   }
 
   .quiz-opt.correct {
     border-color: var(--mint);
     background: var(--mint-soft);
+    animation: pop 0.45s ease;
   }
 
   .quiz-opt.wrong {
     border-color: var(--coral);
     background: var(--coral-soft);
+    animation: shake 0.4s ease;
+  }
+
+  .quiz-opt-emoji {
+    font-size: 30px;
+    line-height: 1;
+    flex-shrink: 0;
   }
 
   .quiz-opt-eng {
@@ -518,6 +753,7 @@
     border-radius: 14px;
     font-family: 'Jua', sans-serif;
     font-size: 17px;
+    animation: pop 0.4s ease;
   }
 
   .feedback-banner.ok {
@@ -556,6 +792,54 @@
     font-size: 13px;
   }
 
+  /* Sparkles */
+  .spark {
+    position: fixed;
+    z-index: 999;
+    pointer-events: none;
+    animation: sparkFly 0.85s ease-out forwards;
+  }
+
+  @keyframes sparkFly {
+    from {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(0.5) rotate(0deg);
+    }
+    to {
+      opacity: 0;
+      transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.35) rotate(90deg);
+    }
+  }
+
+  @keyframes pop {
+    0% { transform: scale(0.9); }
+    60% { transform: scale(1.04); }
+    100% { transform: scale(1); }
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-7deg) scale(1.02); }
+    50% { transform: rotate(7deg) scale(1.08); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spark { display: none; }
+    .pic-card.playing .pic-speaker,
+    .quiz-card.correct,
+    .quiz-opt.correct,
+    .quiz-card.wrong,
+    .quiz-opt.wrong,
+    .feedback-banner {
+      animation: none;
+    }
+  }
+
   @media (min-width: 720px) {
     .app {
       padding: 24px 24px calc(36px + env(safe-area-inset-bottom));
@@ -566,6 +850,15 @@
     .eng-text {
       font-size: 21px;
     }
+    .pic-grid, .quiz-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .pic-card, .quiz-card {
+      min-height: 190px;
+    }
+    .pic-emoji, .quiz-emoji {
+      font-size: 76px;
+    }
   }
 </style>
 </head>
@@ -574,28 +867,33 @@
   <section class="hero">
     <div class="hero-top">
       <div>
-        <h1 class="hero-title">초등2 영어 회화 놀이터</h1>
-        <p class="hero-sub">원어민 목소리를 듣고 따라 말하며 별 스티커 10개를 모아 보세요!</p>
+        <h1 class="hero-title">🗣️ 영어 말하기 놀이터</h1>
+        <p class="hero-sub">그림을 콕 누르면 원어민 발음이 나와요. 별 스티커 10개를 모아 보세요!</p>
       </div>
       <div class="star-pill" id="starCounter">⭐ 0 / 10</div>
     </div>
     <div class="sticker-row" id="stickerRow" aria-label="칭찬 스티커판"></div>
   </section>
 
+  <div class="view-toggle" role="tablist" aria-label="보기 방식">
+    <button class="view-btn active" data-view="picture">🐥 그림 모드 <small>유치원</small></button>
+    <button class="view-btn" data-view="read">📖 읽기 모드 <small>초등</small></button>
+  </div>
+
   <div class="theme-strip-wrap">
     <div class="theme-strip" id="themeStrip"></div>
   </div>
 
   <div class="mode-tabs" role="tablist">
-    <button class="mode-tab active" data-mode="listen">🔊 들어보기</button>
+    <button class="mode-tab active" data-mode="listen">🔊 듣기</button>
     <button class="mode-tab" data-mode="roleplay">🎭 역할극</button>
-    <button class="mode-tab" data-mode="quiz">🎯 듣기 퀴즈</button>
+    <button class="mode-tab" data-mode="quiz">🎯 그림 퀴즈</button>
   </div>
 
   <main class="stage" id="stage"></main>
 
   <div class="footer-bar">
-    <span>말풍선을 누르면 원어민 발음이 나와요</span>
+    <span>그림이나 말풍선을 누르면 소리가 나와요</span>
     <span style="font-size:12px;">홈 화면에 추가하면 앱처럼 실행돼요</span>
   </div>
 </div>
@@ -610,10 +908,10 @@ const THEMES = [
     title: "인사와 기분",
     subtitle: "만나서 반갑게 인사해요",
     lines: [
-      { who: "mia", audio: "audio/t1_1.mp3", en: "Hi! How are you today?", ko: "안녕! 오늘 기분이 어때?", pron: "하이! 하우 아 유 투데이?" },
-      { who: "leo", audio: "audio/t1_2.mp3", en: "I'm great! Thank you. And you?", ko: "아주 좋아! 고마워. 너는?", pron: "아임 그레잇! 땡큐. 앤 유?" },
-      { who: "mia", audio: "audio/t1_3.mp3", en: "I'm happy too! Let's play together.", ko: "나도 행복해! 같이 놀자.", pron: "아임 해피 투! 렛츠 플레이 투게더." },
-      { who: "leo", audio: "audio/t1_4.mp3", en: "Sounds good! Let's go!", ko: "좋아! 가자!", pron: "사운즈 굿! 렛츠 고!" }
+      { who: "mia", audio: "audio/t1_1.mp3", scene: "👋", pic: "안녕!", en: "Hi! How are you today?", ko: "안녕! 오늘 기분이 어때?", pron: "하이! 하우 아 유 투데이?" },
+      { who: "leo", audio: "audio/t1_2.mp3", scene: "😄", pic: "좋아!", en: "I'm great! Thank you. And you?", ko: "아주 좋아! 고마워. 너는?", pron: "아임 그레잇! 땡큐. 앤 유?" },
+      { who: "mia", audio: "audio/t1_3.mp3", scene: "🤗", pic: "같이 놀자", en: "I'm happy too! Let's play together.", ko: "나도 행복해! 같이 놀자.", pron: "아임 해피 투! 렛츠 플레이 투게더." },
+      { who: "leo", audio: "audio/t1_4.mp3", scene: "🏃", pic: "가자!", en: "Sounds good! Let's go!", ko: "좋아! 가자!", pron: "사운즈 굿! 렛츠 고!" }
     ]
   },
   {
@@ -622,10 +920,10 @@ const THEMES = [
     title: "학교와 교실",
     subtitle: "학용품을 빌려보고 고마워해요",
     lines: [
-      { who: "mia", audio: "audio/t2_1.mp3", en: "What is this? Is it your pencil?", ko: "이거 뭐야? 네 연필이야?", pron: "왓 이즈 디스? 이즈 잇 유어 펜슬?" },
-      { who: "leo", audio: "audio/t2_2.mp3", en: "Yes, it is. Here you are.", ko: "응, 맞아. 여기 있어.", pron: "예스, 잇 이즈. 히어 유 아." },
-      { who: "mia", audio: "audio/t2_3.mp3", en: "Thank you! May I borrow your eraser?", ko: "고마워! 지우개 좀 빌려도 될까?", pron: "땡큐! 메이 아이 바로우 유어 이레이저?" },
-      { who: "leo", audio: "audio/t2_4.mp3", en: "Sure, no problem!", ko: "물론이지, 문제없어!", pron: "슈어, 노 프라블럼!" }
+      { who: "mia", audio: "audio/t2_1.mp3", scene: "✏️", pic: "이게 뭐야?", en: "What is this? Is it your pencil?", ko: "이거 뭐야? 네 연필이야?", pron: "왓 이즈 디스? 이즈 잇 유어 펜슬?" },
+      { who: "leo", audio: "audio/t2_2.mp3", scene: "🤲", pic: "여기 있어", en: "Yes, it is. Here you are.", ko: "응, 맞아. 여기 있어.", pron: "예스, 잇 이즈. 히어 유 아." },
+      { who: "mia", audio: "audio/t2_3.mp3", scene: "🧽", pic: "빌려줄래?", en: "Thank you! May I borrow your eraser?", ko: "고마워! 지우개 좀 빌려도 될까?", pron: "땡큐! 메이 아이 바로우 유어 이레이저?" },
+      { who: "leo", audio: "audio/t2_4.mp3", scene: "👍", pic: "좋아!", en: "Sure, no problem!", ko: "물론이지, 문제없어!", pron: "슈어, 노 프라블럼!" }
     ]
   },
   {
@@ -634,10 +932,10 @@ const THEMES = [
     title: "간식과 음식",
     subtitle: "좋아하는 음식을 물어봐요",
     lines: [
-      { who: "mia", audio: "audio/t3_1.mp3", en: "I'm hungry. Do you like pizza?", ko: "배고파. 너 피자 좋아해?", pron: "아임 헝그리. 두 유 라이크 피자?" },
-      { who: "leo", audio: "audio/t3_2.mp3", en: "Yes, I do! Pizza is my favorite.", ko: "응, 좋아해! 피자가 제일 좋아.", pron: "예스, 아이 두! 피자 이즈 마이 페이버릿." },
-      { who: "mia", audio: "audio/t3_3.mp3", en: "Me too! Would you like some juice?", ko: "나도! 주스 좀 마실래?", pron: "미 투! 우드 유 라이크 썸 주스?" },
-      { who: "leo", audio: "audio/t3_4.mp3", en: "Yes, please. It's yummy!", ko: "응, 부탁해. 맛있다!", pron: "예스, 플리즈. 잇츠 야미!" }
+      { who: "mia", audio: "audio/t3_1.mp3", scene: "🍕", pic: "배고파", en: "I'm hungry. Do you like pizza?", ko: "배고파. 너 피자 좋아해?", pron: "아임 헝그리. 두 유 라이크 피자?" },
+      { who: "leo", audio: "audio/t3_2.mp3", scene: "😋", pic: "제일 좋아", en: "Yes, I do! Pizza is my favorite.", ko: "응, 좋아해! 피자가 제일 좋아.", pron: "예스, 아이 두! 피자 이즈 마이 페이버릿." },
+      { who: "mia", audio: "audio/t3_3.mp3", scene: "🧃", pic: "주스 마실래?", en: "Me too! Would you like some juice?", ko: "나도! 주스 좀 마실래?", pron: "미 투! 우드 유 라이크 썸 주스?" },
+      { who: "leo", audio: "audio/t3_4.mp3", scene: "🥛", pic: "맛있다!", en: "Yes, please. It's yummy!", ko: "응, 부탁해. 맛있다!", pron: "예스, 플리즈. 잇츠 야미!" }
     ]
   },
   {
@@ -646,10 +944,10 @@ const THEMES = [
     title: "놀이와 동물",
     subtitle: "반려동물과 방과 후 놀이를 말해요",
     lines: [
-      { who: "mia", audio: "audio/t4_1.mp3", en: "Look! Do you have a pet?", ko: "저기 봐! 너 반려동물 있어?", pron: "룩! 두 유 해브 어 펫?" },
-      { who: "leo", audio: "audio/t4_2.mp3", en: "Yes, I have a cute puppy.", ko: "응, 귀여운 강아지가 있어.", pron: "예스, 아이 해브 어 큐트 퍼피." },
-      { who: "mia", audio: "audio/t4_3.mp3", en: "Wow! Can we play soccer after school?", ko: "우와! 방과 후에 우리 축구할 수 있을까?", pron: "와우! 캔 위 플레이 사커 애프터 스쿨?" },
-      { who: "leo", audio: "audio/t4_4.mp3", en: "Yes, I can! That will be fun.", ko: "응, 할 수 있어! 재밌겠다.", pron: "예스, 아이 캔! 댓 윌 비 펀." }
+      { who: "mia", audio: "audio/t4_1.mp3", scene: "🐶", pic: "강아지 있어?", en: "Look! Do you have a pet?", ko: "저기 봐! 너 반려동물 있어?", pron: "룩! 두 유 해브 어 펫?" },
+      { who: "leo", audio: "audio/t4_2.mp3", scene: "🐕", pic: "귀여운 강아지", en: "Yes, I have a cute puppy.", ko: "응, 귀여운 강아지가 있어.", pron: "예스, 아이 해브 어 큐트 퍼피." },
+      { who: "mia", audio: "audio/t4_3.mp3", scene: "⚽", pic: "축구할까?", en: "Wow! Can we play soccer after school?", ko: "우와! 방과 후에 우리 축구할 수 있을까?", pron: "와우! 캔 위 플레이 사커 애프터 스쿨?" },
+      { who: "leo", audio: "audio/t4_4.mp3", scene: "🎉", pic: "재밌겠다!", en: "Yes, I can! That will be fun.", ko: "응, 할 수 있어! 재밌겠다.", pron: "예스, 아이 캔! 댓 윌 비 펀." }
     ]
   },
   {
@@ -658,10 +956,10 @@ const THEMES = [
     title: "가게와 인사",
     subtitle: "장난감 가게에서 가격을 물어봐요",
     lines: [
-      { who: "mia", audio: "audio/t5_1.mp3", en: "Excuse me, how much is this toy?", ko: "실례합니다, 이 장난감 얼마예요?", pron: "익스큐즈 미, 하우 머치 이즈 디스 토이?" },
-      { who: "leo", audio: "audio/t5_2.mp3", en: "It's five dollars. Do you like it?", ko: "5달러예요. 마음에 드나요?", pron: "잇츠 파이브 달러즈. 두 유 라이크 잇?" },
-      { who: "mia", audio: "audio/t5_3.mp3", en: "Yes! I'll take this one, please.", ko: "네! 이걸로 살게요.", pron: "예스! 아일 테이크 디스 원, 플리즈." },
-      { who: "leo", audio: "audio/t5_4.mp3", en: "Thank you! Have a nice day!", ko: "감사합니다! 좋은 하루 보내세요!", pron: "땡큐! 해브 어 나이스 데이!" }
+      { who: "mia", audio: "audio/t5_1.mp3", scene: "🧸", pic: "얼마예요?", en: "Excuse me, how much is this toy?", ko: "실례합니다, 이 장난감 얼마예요?", pron: "익스큐즈 미, 하우 머치 이즈 디스 토이?" },
+      { who: "leo", audio: "audio/t5_2.mp3", scene: "💵", pic: "5달러", en: "It's five dollars. Do you like it?", ko: "5달러예요. 마음에 드나요?", pron: "잇츠 파이브 달러즈. 두 유 라이크 잇?" },
+      { who: "mia", audio: "audio/t5_3.mp3", scene: "🛒", pic: "이거 살게요", en: "Yes! I'll take this one, please.", ko: "네! 이걸로 살게요.", pron: "예스! 아일 테이크 디스 원, 플리즈." },
+      { who: "leo", audio: "audio/t5_4.mp3", scene: "🙇", pic: "안녕히 가세요", en: "Thank you! Have a nice day!", ko: "감사합니다! 좋은 하루 보내세요!", pron: "땡큐! 해브 어 나이스 데이!" }
     ]
   }
 ];
@@ -671,6 +969,7 @@ const LEO_SVG = `<svg width="28" height="28" viewBox="0 0 36 36" fill="none" ari
 
 let currentThemeId = Number(sessionStorage.getItem("kids_eng_theme")) || 1;
 let currentMode = sessionStorage.getItem("kids_eng_mode") || "listen";
+let viewMode = sessionStorage.getItem("kids_eng_view") || "picture"; // "picture" | "read"
 let showPron = sessionStorage.getItem("kids_eng_pron") === "1";
 let slowRate = sessionStorage.getItem("kids_eng_slow") === "1";
 let playingIndex = -1;
@@ -686,8 +985,13 @@ let rpCompleted = false;
 let quizTargetIdx = 0;
 let quizOptions = [];
 let quizAnswerState = null; // null | "correct" | "wrong"
+let autoPlayPending = false;
 
 const player = document.getElementById("audioPlayer");
+
+function isPicture() {
+  return viewMode === "picture";
+}
 
 function isDone(key) {
   return localStorage.getItem(key) === "1";
@@ -754,7 +1058,7 @@ function playAllLines() {
     player.playbackRate = slowRate ? 0.8 : 1.0;
     player.onended = () => {
       idx++;
-      playAllTimer = setTimeout(next, 900);
+      playAllTimer = setTimeout(next, isPicture() ? 1200 : 900);
     };
     player.play().catch(() => {
       isPlayingAll = false;
@@ -773,6 +1077,33 @@ function getTheme() {
   return THEMES.find(t => t.id === currentThemeId) || THEMES[0];
 }
 
+/* 반짝이는 별가루 */
+function burst(x, y, items) {
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) return;
+  const n = 10;
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement("span");
+    s.className = "spark";
+    s.textContent = items[i % items.length];
+    const ang = (Math.PI * 2 * i) / n + Math.random() * 0.5;
+    const dist = 55 + Math.random() * 75;
+    s.style.setProperty("--dx", Math.round(Math.cos(ang) * dist) + "px");
+    s.style.setProperty("--dy", Math.round(Math.sin(ang) * dist) + "px");
+    s.style.left = x + "px";
+    s.style.top = y + "px";
+    s.style.fontSize = Math.round(16 + Math.random() * 14) + "px";
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 900);
+  }
+}
+
+function burstAt(el, items) {
+  if (!el) return;
+  const r = el.getBoundingClientRect();
+  burst(r.left + r.width / 2, r.top + r.height / 2, items || ["✨", "⭐", "🌟", "💛"]);
+}
+
 function renderHeader() {
   let count = 0;
   const dots = [];
@@ -786,6 +1117,14 @@ function renderHeader() {
   }
   document.getElementById("starCounter").textContent = `⭐ ${count} / 10`;
   document.getElementById("stickerRow").innerHTML = dots.join("");
+}
+
+function renderViewToggle() {
+  document.querySelectorAll(".view-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.view === viewMode);
+  });
+  const quizTab = document.querySelector('.mode-tab[data-mode="quiz"]');
+  if (quizTab) quizTab.textContent = isPicture() ? "🎯 그림 퀴즈" : "🎯 듣기 퀴즈";
 }
 
 function renderThemes() {
@@ -817,32 +1156,50 @@ function renderThemes() {
 function setupQuiz() {
   const theme = getTheme();
   quizTargetIdx = Math.floor(Math.random() * theme.lines.length);
-  const idxs = [0, 1, 2, 3].filter(i => i !== quizTargetIdx);
-  // shuffle distractors and pick 2
+  const idxs = theme.lines.map((_, i) => i).filter(i => i !== quizTargetIdx);
   idxs.sort(() => Math.random() - 0.5);
-  quizOptions = [quizTargetIdx, idxs[0], idxs[1]].sort(() => Math.random() - 0.5);
+  quizOptions = [quizTargetIdx, ...idxs].sort(() => Math.random() - 0.5);
   quizAnswerState = null;
+  autoPlayPending = true;
 }
 
+/* ===== 듣기 모드 ===== */
 function renderListenMode(theme) {
-  return `
+  const header = `
     <div class="stage-header">
       <div>
         <h2 class="stage-title">${theme.emoji} ${theme.title}</h2>
-        <div style="font-size:13px;color:var(--text-sub);margin-top:2px;">${theme.subtitle}</div>
+        <div class="stage-sub">${theme.subtitle}</div>
       </div>
       <div class="controls-row">
         <button class="pill-btn play-all" id="btnPlayAll">${isPlayingAll ? "⏹ 멈추기" : "▶ 전체 듣기"}</button>
         <button class="pill-btn ${slowRate ? "on" : ""}" id="btnSlow">🐢 천천히</button>
-        <button class="pill-btn ${showPron ? "on" : ""}" id="btnPron">🔤 발음 힌트</button>
+        ${isPicture() ? "" : `<button class="pill-btn ${showPron ? "on" : ""}" id="btnPron">🔤 발음 힌트</button>`}
       </div>
-    </div>
+    </div>`;
+
+  if (isPicture()) {
+    return `${header}
+      <p class="pic-hint">그림을 콕 누르면 소리가 나와요!</p>
+      <div class="pic-grid">
+        ${theme.lines.map((line, i) => `
+          <button class="pic-card ${playingIndex === i ? "playing" : ""}" data-idx="${i}" aria-label="${line.pic}">
+            <span class="pic-emoji">${line.scene}</span>
+            <span class="pic-label">${line.pic}</span>
+            <span class="pic-speaker">${playingIndex === i ? "🔊" : "🔈"}</span>
+          </button>
+        `).join("")}
+      </div>`;
+  }
+
+  return `${header}
     <div class="dialogue-list">
       ${theme.lines.map((line, i) => `
         <button class="line-card ${line.who} ${playingIndex === i ? "playing" : ""}" data-idx="${i}">
           <div class="avatar">${line.who === "mia" ? MIA_SVG : LEO_SVG}</div>
           <div class="line-body">
             <div class="speaker-tag">
+              <span class="mini-scene">${line.scene}</span>
               <span>${line.who === "mia" ? "Mia" : "Leo"}</span>
               <span>${playingIndex === i ? "🔊 재생 중" : "🔈 듣기"}</span>
             </div>
@@ -852,10 +1209,10 @@ function renderListenMode(theme) {
           </div>
         </button>
       `).join("")}
-    </div>
-  `;
+    </div>`;
 }
 
+/* ===== 역할극 모드 ===== */
 function renderRoleplayMode(theme) {
   if (rpCompleted) {
     return `
@@ -881,58 +1238,81 @@ function renderRoleplayMode(theme) {
       <h2 class="stage-title">🎭 ${theme.title} 역할극</h2>
       <div class="controls-row">
         <button class="pill-btn ${slowRate ? "on" : ""}" id="btnSlow">🐢 천천히</button>
-        <button class="pill-btn ${showPron ? "on" : ""}" id="btnPron">🔤 발음 힌트</button>
+        ${isPicture() ? "" : `<button class="pill-btn ${showPron ? "on" : ""}" id="btnPron">🔤 발음 힌트</button>`}
       </div>
     </div>
     <div class="role-picker">
-      <button class="role-btn ${rpRole === "mia" ? "active" : ""}" data-role="mia">${MIA_SVG} 내가 Mia 할래요</button>
-      <button class="role-btn ${rpRole === "leo" ? "active" : ""}" data-role="leo">${LEO_SVG} 내가 Leo 할래요</button>
+      <button class="role-btn ${rpRole === "mia" ? "active" : ""}" data-role="mia">${MIA_SVG} 내가 Mia${isPicture() ? "!" : " 할래요"}</button>
+      <button class="role-btn ${rpRole === "leo" ? "active" : ""}" data-role="leo">${LEO_SVG} 내가 Leo${isPicture() ? "!" : " 할래요"}</button>
     </div>
     <div class="rp-box">
       <div class="rp-step">${rpStep + 1} / ${theme.lines.length} 번째 말 · ${isMyTurn ? "내 차례! 큰 소리로 말해 보세요 🗣️" : "친구가 먼저 말해요 👂"}</div>
-      <div class="rp-eng">${line.en}</div>
+      <div class="rp-scene">${line.scene}</div>
+      ${isPicture()
+        ? `<div class="rp-kor">${line.pic}</div>`
+        : `<div class="rp-eng">${line.en}</div>`}
       <div class="kor-text">${line.ko}</div>
-      ${showPron ? `<div class="pron-text">${line.pron}</div>` : ""}
+      ${!isPicture() && showPron ? `<div class="pron-text">${line.pron}</div>` : ""}
       <div class="rp-actions">
-        <button class="big-btn secondary" id="btnRpListen">🔊 ${isMyTurn ? "힌트 듣기" : "친구 말 듣기"}</button>
+        <button class="big-btn ${isPicture() ? "big-listen" : "secondary"}" id="btnRpListen">🔊 ${isMyTurn ? "힌트 듣기" : "친구 말 듣기"}</button>
         <button class="big-btn primary" id="btnRpNext">${isMyTurn ? "🗣️ 다 말했어요!" : "다음으로 ▶"}</button>
       </div>
     </div>
   `;
 }
 
+/* ===== 퀴즈 모드 ===== */
 function renderQuizMode(theme) {
-  const target = theme.lines[quizTargetIdx];
-  return `
+  const header = `
     <div class="stage-header">
-      <h2 class="stage-title">🎯 ${theme.title} 듣기 퀴즈</h2>
+      <h2 class="stage-title">🎯 ${theme.title} ${isPicture() ? "그림 맞추기" : "듣기 퀴즈"}</h2>
       <div class="controls-row">
         <button class="pill-btn ${slowRate ? "on" : ""}" id="btnSlow">🐢 천천히</button>
       </div>
-    </div>
-    <div class="quiz-box">
-      <p style="margin:0 0 10px;color:var(--text-sub);font-size:14px;">소리를 듣고 알맞은 영어 문장을 골라 보세요!</p>
-      <button class="quiz-listen-btn" id="btnQuizPlay">🔊 문제 소리 듣기</button>
-      <div class="quiz-options">
+    </div>`;
+
+  const options = isPicture()
+    ? `<div class="quiz-grid">
+        ${quizOptions.map(idx => {
+          const opt = theme.lines[idx];
+          let cls = "";
+          if (quizAnswerState !== null && idx === quizTargetIdx) cls = "correct";
+          return `
+            <button class="quiz-card ${cls}" data-qidx="${idx}" aria-label="${opt.pic}">
+              <span class="quiz-emoji">${opt.scene}</span>
+              <span class="quiz-label">${opt.pic}</span>
+            </button>
+          `;
+        }).join("")}
+      </div>`
+    : `<div class="quiz-options">
         ${quizOptions.map(idx => {
           const opt = theme.lines[idx];
           let cls = "";
           if (quizAnswerState !== null && idx === quizTargetIdx) cls = "correct";
           return `
             <button class="quiz-opt ${cls}" data-qidx="${idx}">
-              <div class="quiz-opt-eng">${opt.en}</div>
-              <div class="quiz-opt-kor">${opt.ko}</div>
+              <span class="quiz-opt-emoji">${opt.scene}</span>
+              <span>
+                <div class="quiz-opt-eng">${opt.en}</div>
+                <div class="quiz-opt-kor">${opt.ko}</div>
+              </span>
             </button>
           `;
         }).join("")}
-      </div>
+      </div>`;
+
+  return `${header}
+    <div class="quiz-box">
+      <p class="quiz-hint">${isPicture() ? "소리를 듣고 알맞은 그림을 콕 눌러 보세요!" : "소리를 듣고 알맞은 영어 문장을 골라 보세요!"}</p>
+      <button class="quiz-listen-btn" id="btnQuizPlay">🔊 문제 소리 듣기</button>
+      ${options}
       ${quizAnswerState === "correct" ? `<div class="feedback-banner ok">정답이에요! 🌟 퀴즈 별 스티커 획득!</div>` : ""}
       ${quizAnswerState === "wrong" ? `<div class="feedback-banner no">아쉬워요! 소리를 한 번 더 듣고 골라 볼까요?</div>` : ""}
       <div class="rp-actions">
         <button class="big-btn secondary" id="btnQuizNext">🎲 다른 문제 풀기</button>
       </div>
-    </div>
-  `;
+    </div>`;
 }
 
 function renderStage() {
@@ -942,9 +1322,10 @@ function renderStage() {
   if (currentMode === "listen") {
     stage.innerHTML = renderListenMode(theme);
     document.getElementById("btnPlayAll").addEventListener("click", playAllLines);
-    stage.querySelectorAll(".line-card").forEach(card => {
+    stage.querySelectorAll(".line-card, .pic-card").forEach(card => {
       card.addEventListener("click", () => {
         const idx = Number(card.dataset.idx);
+        burstAt(card, ["✨", "⭐", "🌟", "💛"]);
         playSingle(theme.lines[idx].audio, idx, () => {
           markDone(`kids_eng_listen_${theme.id}`);
         });
@@ -964,6 +1345,7 @@ function renderStage() {
     const btnListen = document.getElementById("btnRpListen");
     if (btnListen) {
       btnListen.addEventListener("click", () => {
+        burstAt(btnListen, ["✨", "🔊", "⭐"]);
         playSingle(theme.lines[rpStep].audio, -1);
       });
     }
@@ -976,6 +1358,7 @@ function renderStage() {
         } else {
           rpCompleted = true;
           markDone(`kids_eng_rp_${theme.id}`);
+          burstAt(btnNext, ["🎉", "⭐", "🌟", "🎊"]);
         }
         renderStage();
       });
@@ -993,17 +1376,21 @@ function renderStage() {
     document.getElementById("btnQuizPlay").addEventListener("click", () => {
       playSingle(theme.lines[quizTargetIdx].audio, -1);
     });
-    stage.querySelectorAll(".quiz-opt").forEach(opt => {
+    stage.querySelectorAll(".quiz-opt, .quiz-card").forEach(opt => {
       opt.addEventListener("click", () => {
         const chosen = Number(opt.dataset.qidx);
+        if (quizAnswerState === "correct" && chosen === quizTargetIdx) return;
         if (chosen === quizTargetIdx) {
           quizAnswerState = "correct";
           markDone(`kids_eng_quiz_${theme.id}`);
           renderStage();
+          const okEl = stage.querySelector(`[data-qidx="${chosen}"]`);
+          burstAt(okEl, ["🌟", "⭐", "✨", "🎉", "💫"]);
+          playSingle(theme.lines[chosen].audio, -1);
         } else {
           quizAnswerState = "wrong";
           renderStage();
-          const wrongEl = stage.querySelector(`.quiz-opt[data-qidx="${chosen}"]`);
+          const wrongEl = stage.querySelector(`[data-qidx="${chosen}"]`);
           if (wrongEl) wrongEl.classList.add("wrong");
         }
       });
@@ -1013,6 +1400,11 @@ function renderStage() {
       setupQuiz();
       renderStage();
     });
+
+    if (autoPlayPending) {
+      autoPlayPending = false;
+      playSingle(theme.lines[quizTargetIdx].audio, -1);
+    }
   }
 
   const btnSlow = document.getElementById("btnSlow");
@@ -1034,6 +1426,16 @@ function renderStage() {
   }
 }
 
+document.querySelectorAll(".view-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    stopAudio();
+    viewMode = btn.dataset.view;
+    sessionStorage.setItem("kids_eng_view", viewMode);
+    renderViewToggle();
+    renderStage();
+  });
+});
+
 document.querySelectorAll(".mode-tab").forEach(tab => {
   tab.classList.toggle("active", tab.dataset.mode === currentMode);
   tab.addEventListener("click", () => {
@@ -1047,7 +1449,9 @@ document.querySelectorAll(".mode-tab").forEach(tab => {
 });
 
 setupQuiz();
+autoPlayPending = false;
 renderHeader();
+renderViewToggle();
 renderThemes();
 renderStage();
 
